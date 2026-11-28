@@ -3,30 +3,24 @@ from __future__ import annotations
 import os
 from datetime import date
 
+from dotenv import load_dotenv
 from flask import Flask, jsonify, render_template, request
 
 from utils.luna_search import luna_is_configured, search_with_luna
 from utils.search_filter import filter_search_results
-from utils.serper_search import search_with_serper, serper_is_configured
 
+load_dotenv()
 app = Flask(__name__)
 
 
 @app.get("/")
 def index():
-    return render_template(
-        "index.html",
-        luna_configured=luna_is_configured(),
-        serper_configured=serper_is_configured(),
-    )
+    return render_template("index.html", luna_configured=luna_is_configured())
 
 
 @app.get("/api/config")
 def api_config():
-    return jsonify({
-        "luna_configured": luna_is_configured(),
-        "serper_configured": serper_is_configured(),
-    })
+    return jsonify({"luna_configured": luna_is_configured()})
 
 
 @app.post("/api/search")
@@ -56,42 +50,27 @@ def api_search():
         return jsonify({"error": "The earliest date must be on or before the latest date.", "results": []}), 400
     if event_format == "In-person" and not location:
         return jsonify({"error": "Enter a location for in-person events.", "results": []}), 400
+    if not luna_is_configured():
+        return jsonify({"error": "GPT web search is not configured. Add LUNA_API_KEY to your environment or Replit Secrets.", "results": []}), 503
 
-    args = {
-        "age": age,
-        "event_format": event_format,
-        "location": location,
-    }
-
-    if luna_is_configured():
-        result = search_with_luna(interests, details, start_date, end_date, **args)
-        provider = "GPT web search"
-        if result.get("error") and serper_is_configured():
-            fallback = search_with_serper(interests, details, start_date, end_date, **args)
-            fallback["search_provider"] = "Serper fallback"
-            fallback["fallback_message"] = result["error"]
-            result = fallback
-            provider = "Serper fallback"
-    elif serper_is_configured():
-        result = search_with_serper(interests, details, start_date, end_date, **args)
-        provider = "Serper"
-    else:
-        return jsonify({
-            "error": "No search provider is configured. Add LUNA_API_KEY or SERPER_API_KEY.",
-            "results": [],
-        }), 503
-
+    result = search_with_luna(
+        interests,
+        details,
+        start_date,
+        end_date,
+        age=age,
+        event_format=event_format,
+        location=location,
+    )
     if result.get("error"):
-        return jsonify(result), 502
+        return jsonify({"error": result["error"], "results": []}), 502
 
     raw_results = result.get("results", [])
     events = filter_search_results(raw_results, start_date, end_date)
-
     return jsonify({
         "error": None,
-        "provider": provider,
+        "provider": "GPT web search",
         "query": result.get("query", ""),
-        "fallback_message": result.get("fallback_message"),
         "raw_count": len(raw_results),
         "filtered_count": len(raw_results) - len(events),
         "results": events,

@@ -6,9 +6,7 @@ from typing import Any
 
 def _setting(name: str, default: str = "") -> str:
     value = os.getenv(name)
-    if value:
-        return value
-    return default
+    return value if value else default
 
 
 def luna_is_configured() -> bool:
@@ -16,4 +14,5 @@ def luna_is_configured() -> bool:
 
 
 def serper_is_configured() -> bool:
-    return bool(_setting("SERPER_API_KEY").strip())
+    """Deprecated compatibility helper; Serper is no longer used."""
+    return False
