@@ -36,7 +36,7 @@
     <section class="hero">
       <div class="kicker">NEXUS // EVENT DISCOVERY</div>
       <h1>Hackathon Finder</h1>
-      <p>Search the live web with GPT and verify details with event organizers.</p>
+      <p>Search the web for hackathons and verify details with event organizers.</p>
     </section>
     <form id="search-form" class="panel">
       <div>
@@ -54,7 +54,7 @@
     </form>
     <div id="message"></div>
     <section id="results"></section>
-    <footer>Search uses GPT web search only. Keep API keys private as Replit Secrets or in your local .env. Verify dates, age eligibility, and event details with organizers.</footer>
+    <footer>Search uses Serper to return Google Search results (not AI-generated answers). Keep API keys private in Replit Secrets or your local .env. Verify event details with organizers.</footer>
   </main>
   <script>
     const today = new Date();
@@ -69,7 +69,7 @@
       const message = document.getElementById('message');
       const results = document.getElementById('results');
       button.disabled = true;
-      message.textContent = 'Searching the web with GPT...';
+      message.textContent = 'Searching the web with Serper...';
       results.innerHTML = '';
       const body = {
         interests: document.getElementById('interests').value,

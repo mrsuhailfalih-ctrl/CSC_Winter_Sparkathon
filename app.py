@@ -6,8 +6,8 @@ from datetime import date
 from dotenv import load_dotenv
 from flask import Flask, jsonify, render_template, request
 
-from utils.luna_search import luna_is_configured, search_with_luna
 from utils.search_filter import filter_search_results
+from utils.serper_search import search_with_serper, serper_is_configured
 
 load_dotenv()
 app = Flask(__name__)
@@ -15,12 +15,12 @@ app = Flask(__name__)
 
 @app.get("/")
 def index():
-    return render_template("index.html", luna_configured=luna_is_configured())
+    return render_template("index.html", serper_configured=serper_is_configured())
 
 
 @app.get("/api/config")
 def api_config():
-    return jsonify({"luna_configured": luna_is_configured()})
+    return jsonify({"serper_configured": serper_is_configured()})
 
 
 @app.post("/api/search")
@@ -50,10 +50,10 @@ def api_search():
         return jsonify({"error": "The earliest date must be on or before the latest date.", "results": []}), 400
     if event_format == "In-person" and not location:
         return jsonify({"error": "Enter a location for in-person events.", "results": []}), 400
-    if not luna_is_configured():
-        return jsonify({"error": "GPT web search is not configured. Add LUNA_API_KEY to your environment or Replit Secrets.", "results": []}), 503
+    if not serper_is_configured():
+        return jsonify({"error": "Serper is not configured. Add SERPER_API_KEY to your environment or Replit Secrets.", "results": []}), 503
 
-    result = search_with_luna(
+    result = search_with_serper(
         interests,
         details,
         start_date,
@@ -69,7 +69,7 @@ def api_search():
     events = filter_search_results(raw_results, start_date, end_date)
     return jsonify({
         "error": None,
-        "provider": "GPT web search",
+        "provider": "Serper (Google Search results)",
         "query": result.get("query", ""),
         "raw_count": len(raw_results),
         "filtered_count": len(raw_results) - len(events),
