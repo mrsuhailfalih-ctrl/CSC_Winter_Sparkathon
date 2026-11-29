@@ -3,138 +3,129 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#050712">
-  <title>Hackathon Finder // Nexus</title>
+  <meta name="theme-color" content="#05040d">
+  <title>Hackathon Finder // NEXUS</title>
   <style>
     :root {
-      color-scheme: dark;
-      --violet:#9b7bff;
-      --cyan:#60f2ff;
-      --mint:#7cffd2;
-      --ink:#050712;
-      --glass:rgba(12,17,36,.76);
-      --line:rgba(139,165,255,.2);
-      --muted:#aab5d2;
+      --cyan:#75efff; --violet:#a777ff; --pink:#ff65d7; --lime:#77ffc3;
+      --ink:#05040d; --glass:rgba(10,9,27,.68); --line:rgba(154,149,255,.22); --text:#f7f8ff;
     }
     * { box-sizing:border-box; }
     html { min-height:100%; background:var(--ink); }
     body {
-      position:relative; isolation:isolate; min-height:100vh; margin:0; overflow-x:hidden;
-      color:#f3f6ff; font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-      background:radial-gradient(ellipse at 50% -20%,#202655 0%,transparent 55%),linear-gradient(180deg,#080b19 0%,#050712 66%,#080b19 100%);
+      min-height:100vh; margin:0; overflow-x:hidden; color:var(--text);
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+      background:
+        radial-gradient(circle at 14% 18%,rgba(113,72,255,.28),transparent 24rem),
+        radial-gradient(circle at 82% 24%,rgba(0,225,255,.16),transparent 22rem),
+        radial-gradient(circle at 65% 78%,rgba(255,72,201,.12),transparent 28rem),
+        linear-gradient(145deg,#09061a,#02030a 58%,#08051a);
     }
-    /* Lightweight CSS-only starfield, aurora, and perspective grid. */
-    body::before, body::after { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; }
     body::before {
-      opacity:.72;
+      content:""; position:fixed; inset:0; z-index:-3; pointer-events:none;
       background-image:
-        radial-gradient(1px 1px at 8% 18%,#fff 98%,transparent), radial-gradient(1px 1px at 21% 67%,#9eefff 98%,transparent),
-        radial-gradient(1.5px 1.5px at 37% 31%,#fff 98%,transparent), radial-gradient(1px 1px at 54% 76%,#c9b9ff 98%,transparent),
-        radial-gradient(1px 1px at 71% 21%,#fff 98%,transparent), radial-gradient(1px 1px at 89% 58%,#83f5ff 98%,transparent),
-        radial-gradient(1px 1px at 94% 11%,#fff 98%,transparent), radial-gradient(1px 1px at 12% 89%,#b4a1ff 98%,transparent),
-        radial-gradient(ellipse at 18% 20%,rgba(76,80,255,.25),transparent 35%),
-        radial-gradient(ellipse at 82% 45%,rgba(0,211,255,.13),transparent 34%);
-      animation: drift 32s ease-in-out infinite alternate;
+        radial-gradient(1px 1px at 7% 12%,#fff 95%,transparent), radial-gradient(1px 1px at 19% 68%,#75efff 95%,transparent),
+        radial-gradient(1px 1px at 34% 27%,#fff 95%,transparent), radial-gradient(1.5px 1.5px at 52% 81%,#cbbaff 95%,transparent),
+        radial-gradient(1px 1px at 68% 17%,#fff 95%,transparent), radial-gradient(1px 1px at 83% 57%,#75efff 95%,transparent),
+        radial-gradient(1.5px 1.5px at 93% 10%,#ffb4eb 95%,transparent), radial-gradient(1px 1px at 14% 91%,#a777ff 95%,transparent);
+      animation:starDrift 24s ease-in-out infinite alternate;
     }
     body::after {
-      top:auto; height:48vh; min-height:280px; opacity:.2; transform-origin:bottom center; transform:perspective(500px) rotateX(58deg) scale(1.8);
-      background-image:linear-gradient(rgba(96,242,255,.25) 1px,transparent 1px),linear-gradient(90deg,rgba(96,242,255,.2) 1px,transparent 1px);
-      background-size:58px 42px; mask-image:linear-gradient(to top,black,transparent 88%);
+      content:""; position:fixed; z-index:-2; left:-30%; bottom:-34vh; width:160%; height:68vh; pointer-events:none;
+      transform:perspective(420px) rotateX(58deg); transform-origin:center bottom;
+      background-image:linear-gradient(rgba(117,239,255,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(167,119,255,.22) 1px,transparent 1px);
+      background-size:52px 52px;
+      mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 86%);
+      animation:gridMove 10s linear infinite;
     }
-    @keyframes drift { from { transform:translate3d(0,0,0) scale(1); } to { transform:translate3d(0,-12px,0) scale(1.025); } }
-    .shell { width:min(1120px,100%); margin:auto; padding:48px 22px 76px; }
-    .topline { display:flex; align-items:center; gap:9px; margin:0 0 16px; color:var(--mint); font-size:.72rem; font-weight:800; letter-spacing:.2em; text-transform:uppercase; }
-    .pulse { width:8px; height:8px; border-radius:50%; background:var(--mint); box-shadow:0 0 14px var(--mint); }
-    .hero { position:relative; overflow:hidden; padding:clamp(28px,6vw,58px); margin-bottom:22px; border:1px solid rgba(135,166,255,.25); border-radius:26px; background:linear-gradient(115deg,rgba(20,27,59,.86),rgba(8,15,34,.68)); box-shadow:0 20px 80px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.08); backdrop-filter:blur(16px); }
-    .hero::after { content:""; position:absolute; width:380px; height:380px; right:-130px; top:-230px; border:1px solid rgba(96,242,255,.3); border-radius:50%; box-shadow:0 0 0 28px rgba(96,242,255,.025),0 0 0 58px rgba(155,123,255,.035),0 0 90px rgba(96,242,255,.12); }
-    .kicker { color:var(--cyan); font-size:.74rem; font-weight:800; letter-spacing:.2em; }
-    h1 { max-width:760px; margin:.45rem 0 .65rem; font-size:clamp(2.7rem,8vw,5.6rem); line-height:.98; letter-spacing:-.065em; background:linear-gradient(100deg,#fff 15%,#bcb2ff 57%,#69edff); -webkit-background-clip:text; background-clip:text; color:transparent; }
-    .hero p { max-width:620px; margin:0; color:#c0c9e3; font-size:1.04rem; line-height:1.65; }
-    .panel { display:grid; grid-template-columns:1fr 1fr; gap:22px; padding:clamp(18px,3vw,28px); border:1px solid var(--line); border-radius:22px; background:var(--glass); box-shadow:0 18px 60px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.05); backdrop-filter:blur(18px); }
-    label { display:block; margin:0 0 16px; color:#cbd4eb; font-size:.88rem; font-weight:600; }
-    input,textarea,select { width:100%; margin-top:8px; color:#f5f7ff; background:rgba(5,8,20,.78); border:1px solid rgba(150,169,231,.23); border-radius:12px; padding:13px 14px; font:inherit; outline:none; transition:border-color .18s,box-shadow .18s,background .18s; }
-    input:focus,textarea:focus,select:focus { border-color:var(--cyan); background:rgba(8,14,30,.96); box-shadow:0 0 0 3px rgba(96,242,255,.12),0 0 22px rgba(96,242,255,.08); }
+    .orb { position:fixed; z-index:-1; width:22rem; aspect-ratio:1; border-radius:50%; filter:blur(70px); opacity:.13; pointer-events:none; }
+    .orb.one { top:12%; left:-12rem; background:#7757ff; } .orb.two { right:-10rem; bottom:8%; background:#1bd6ff; }
+    @keyframes starDrift { to { transform:translateY(-16px) scale(1.03); } }
+    @keyframes gridMove { to { background-position:0 52px,52px 0; } }
+    .shell { width:min(1180px,100%); margin:auto; padding:42px 22px 80px; }
+    .hero {
+      position:relative; overflow:hidden; min-height:260px; padding:42px clamp(24px,6vw,64px); margin-bottom:22px;
+      border:1px solid rgba(177,161,255,.25); border-radius:28px;
+      background:linear-gradient(125deg,rgba(28,20,67,.82),rgba(8,12,35,.66));
+      box-shadow:0 24px 100px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.08);
+      backdrop-filter:blur(20px);
+    }
+    .hero::before { content:""; position:absolute; width:500px; height:500px; right:-220px; top:-290px; border:1px solid rgba(117,239,255,.28); border-radius:50%; box-shadow:0 0 0 42px rgba(117,239,255,.025),0 0 0 84px rgba(167,119,255,.025),0 0 130px rgba(117,239,255,.14); }
+    .hero::after { content:"NΞXUS"; position:absolute; right:30px; bottom:-32px; color:rgba(117,239,255,.035); font-size:8rem; font-weight:900; letter-spacing:.08em; }
+    .topline { display:flex; align-items:center; gap:10px; color:var(--lime); font-size:.72rem; font-weight:850; letter-spacing:.23em; }
+    .pulse { width:9px; height:9px; border-radius:50%; background:var(--lime); box-shadow:0 0 8px var(--lime),0 0 22px var(--lime); animation:pulse 1.8s ease-in-out infinite; }
+    @keyframes pulse { 50% { opacity:.5; transform:scale(.72); } }
+    .kicker { margin-top:22px; color:var(--cyan); font-size:.74rem; font-weight:850; letter-spacing:.2em; }
+    h1 { position:relative; z-index:1; max-width:820px; margin:12px 0 10px; font-size:clamp(3.2rem,8vw,6.2rem); line-height:.86; letter-spacing:-.075em; background:linear-gradient(105deg,#fff 12%,#bcaeff 52%,#75efff 82%,#ff9aea); background-size:200% auto; -webkit-background-clip:text; background-clip:text; color:transparent; animation:titleScan 7s linear infinite alternate; }
+    @keyframes titleScan { to { background-position:200% center; } }
+    .hero p { position:relative; z-index:1; max-width:690px; margin:18px 0 0; color:#c9cfee; line-height:1.65; }
+    .panel {
+      display:grid; grid-template-columns:1fr 1fr; gap:24px; padding:28px; border:1px solid var(--line); border-radius:24px;
+      background:linear-gradient(135deg,rgba(16,13,43,.78),rgba(8,12,31,.66)); box-shadow:0 20px 80px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.06); backdrop-filter:blur(22px);
+    }
+    label { display:block; margin:0 0 16px; color:#d4daf1; font-size:.88rem; font-weight:650; }
+    input,textarea,select { width:100%; margin-top:8px; color:#fff; background:rgba(4,5,16,.82); border:1px solid rgba(169,169,236,.24); border-radius:13px; padding:13px 14px; font:inherit; outline:none; transition:.18s ease; }
+    input:focus,textarea:focus,select:focus { border-color:var(--cyan); background:rgba(8,12,30,.96); box-shadow:0 0 0 3px rgba(117,239,255,.1),0 0 28px rgba(117,239,255,.08); }
     textarea { min-height:96px; resize:vertical; }
-    button { width:100%; min-height:48px; margin-top:4px; border:1px solid rgba(178,224,255,.38); border-radius:12px; color:#07101b; background:linear-gradient(100deg,#a991ff,#67eaff 72%,#7cffd2); font:inherit; font-weight:850; letter-spacing:.02em; cursor:pointer; box-shadow:0 8px 26px rgba(80,202,255,.18); transition:transform .18s,filter .18s,box-shadow .18s; }
-    button:hover:not(:disabled) { transform:translateY(-2px); filter:brightness(1.08); box-shadow:0 12px 32px rgba(80,202,255,.28); }
+    .action { grid-column:1 / -1; display:flex; justify-content:center; }
+    button { width:min(320px,100%); min-height:52px; border:1px solid rgba(214,248,255,.5); border-radius:14px; color:#090817; background:linear-gradient(100deg,#aa8aff,#70eaff 56%,#82ffd1); font:inherit; font-size:1rem; font-weight:900; letter-spacing:.025em; cursor:pointer; box-shadow:0 10px 34px rgba(92,217,255,.22),inset 0 1px rgba(255,255,255,.7); transition:.18s ease; }
+    button:hover:not(:disabled) { transform:translateY(-3px) scale(1.015); filter:saturate(1.2) brightness(1.08); box-shadow:0 16px 42px rgba(92,217,255,.34),0 0 26px rgba(167,119,255,.18); }
     button:disabled { opacity:.65; cursor:wait; }
-    #message { min-height:24px; margin:18px 2px 10px; color:#c6d1ed; }
+    #message { min-height:24px; margin:18px 4px 10px; color:#cbd4ed; }
     #results { display:grid; gap:14px; }
-    .result { padding:21px; border:1px solid var(--line); border-radius:18px; background:var(--glass); box-shadow:0 12px 36px rgba(0,0,0,.16); backdrop-filter:blur(14px); }
-    .result h2 { margin:0 0 12px; font-size:1.2rem; line-height:1.35; }
-    .meta { color:var(--mint); font-size:.88rem; }
-    .result p { color:#c2cbe1; line-height:1.6; }
-    .result a { display:inline-block; margin-top:5px; color:var(--cyan); text-decoration:none; font-weight:700; }
-    .result a:hover { text-decoration:underline; }
-    .warning { color:#ffd27d; }
-    footer { margin-top:30px; color:var(--muted); font-size:.83rem; line-height:1.6; }
-    @media(max-width:720px) { .shell { padding:26px 15px 52px; } .panel { grid-template-columns:1fr; gap:0; } .hero { border-radius:20px; } }
-    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
+    .result { position:relative; overflow:hidden; padding:22px; border:1px solid var(--line); border-radius:19px; background:var(--glass); backdrop-filter:blur(16px); box-shadow:0 14px 44px rgba(0,0,0,.18); }
+    .result::after { content:""; position:absolute; width:130px; height:1px; right:-20px; top:12px; background:linear-gradient(90deg,transparent,var(--cyan),transparent); box-shadow:0 0 10px var(--cyan); }
+    .result h2 { margin:0 0 12px; font-size:1.22rem; }
+    .meta { color:var(--lime); font-size:.88rem; }.result p { color:#c7cee5; line-height:1.6; }.result a { color:var(--cyan); text-decoration:none; font-weight:800; }.result a:hover { text-decoration:underline; }
+    .warning { color:#ffd27d; } footer { margin-top:30px; color:#aeb7d4; font-size:.83rem; line-height:1.6; }
+    @media(max-width:720px) { .shell { padding:24px 15px 52px; }.hero { min-height:auto; border-radius:22px; }.hero::after { display:none; }.panel { grid-template-columns:1fr; gap:0; padding:18px; }.action { grid-column:auto; } }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
   </style>
 </head>
 <body>
+  <div class="orb one"></div><div class="orb two"></div>
   <main class="shell">
     <section class="hero">
-      <div class="topline"><span class="pulse" aria-hidden="true"></span> Nexus // Event discovery</div>
+      <div class="topline"><span class="pulse"></span>NEXUS // EVENT DISCOVERY</div>
       <div class="kicker">YOUR NEXT BUILD STARTS HERE</div>
-      <h1>Hackathon<br>Finder</h1>
-      <p>Scan the web for events that match your interests, timeline, and format. Always verify age eligibility and event details with organizers.</p>
+      <h1>Hackathon Finder</h1>
+      <p>Scan the event frontier. Match your interests, timeline, and format—then verify every mission detail with the organizers.</p>
     </section>
     <form id="search-form" class="panel">
       <div>
-        <label for="interests">Interests / technologies<input id="interests" name="interests" maxlength="300" placeholder="AI, Python, climate, social good"></label>
-        <label for="details">Other preferences<textarea id="details" name="details" maxlength="500" placeholder="Free, beginner-friendly"></textarea></label>
-        <label for="age">Your age<input id="age" name="age" type="number" min="5" max="100" value="18"></label>
+        <label for="interests">Interests / technologies<input id="interests" maxlength="300" placeholder="AI, Python, climate, social good"></label>
+        <label for="details">Other preferences<textarea id="details" maxlength="500" placeholder="Free, beginner-friendly"></textarea></label>
+        <label for="age">Your age<input id="age" type="number" min="5" max="100" value="18"></label>
       </div>
       <div>
-        <label for="start_date">Earliest event date<input id="start_date" name="start_date" type="date" required></label>
-        <label for="end_date">Latest event date<input id="end_date" name="end_date" type="date" required></label>
-        <label for="event_format">Hackathon format<select id="event_format" name="event_format"><option>Any</option><option>Online</option><option>In-person</option></select></label>
-        <label for="location">Location / vicinity<input id="location" name="location" maxlength="160" placeholder="City, state/province, or country"></label>
-        <button id="submit" type="submit">Find hackathons</button>
+        <label for="start_date">Earliest event date<input id="start_date" type="date" required></label>
+        <label for="end_date">Latest event date<input id="end_date" type="date" required></label>
+        <label for="event_format">Hackathon format<select id="event_format"><option>Any</option><option>Online</option><option>In-person</option></select></label>
+        <label for="location">Location / vicinity<input id="location" maxlength="160" placeholder="City, state/province, or country"></label>
       </div>
+      <div class="action"><button id="submit" type="submit">Find Hackathons</button></div>
     </form>
     <div id="message" role="status" aria-live="polite"></div>
     <section id="results" aria-label="Search results"></section>
-    <footer>Search uses Serper to return Google Search results (not AI-generated answers). Keep API keys private in Replit Secrets or your local .env. Verify event dates, age eligibility, and details with organizers.</footer>
+    <footer>Search uses Serper to return Google Search results. Keep API keys private in .env or host secrets. Verify dates, eligibility, and event details with organizers.</footer>
   </main>
   <script>
-    const form = document.getElementById('search-form');
-    const fields = Object.fromEntries(['interests','details','age','start_date','end_date','event_format','location','submit','message','results'].map(id => [id, document.getElementById(id)]));
-    const today = new Date();
-    const end = new Date(today); end.setMonth(end.getMonth() + 6);
-    fields.start_date.value = today.toISOString().slice(0, 10);
-    fields.end_date.value = end.toISOString().slice(0, 10);
-    const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-
-    form.addEventListener('submit', async event => {
-      event.preventDefault();
-      fields.submit.disabled = true;
-      fields.message.textContent = 'Searching the web with Serper…';
-      fields.results.replaceChildren();
-      const body = Object.fromEntries(['interests','details','age','start_date','end_date','event_format','location'].map(id => [id, fields[id].value]));
+    const form=document.getElementById('search-form');
+    const ids=['interests','details','age','start_date','end_date','event_format','location','submit','message','results'];
+    const fields=Object.fromEntries(ids.map(id=>[id,document.getElementById(id)]));
+    const today=new Date(), end=new Date(today); end.setMonth(end.getMonth()+6);
+    fields.start_date.value=today.toISOString().slice(0,10); fields.end_date.value=end.toISOString().slice(0,10);
+    const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    form.addEventListener('submit',async event=>{
+      event.preventDefault(); fields.submit.disabled=true; fields.message.textContent='Scanning the event frontier…'; fields.results.replaceChildren();
+      const body=Object.fromEntries(['interests','details','age','start_date','end_date','event_format','location'].map(id=>[id,fields[id].value]));
       try {
-        const response = await fetch('/api/search', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.error || 'Search failed');
-        fields.message.textContent = `Provider: ${data.provider}. Showing ${data.results.length} result(s).`;
-        if (!data.results.length) {
-          fields.results.innerHTML = '<p>No event results remained after filtering.</p>';
-          return;
-        }
-        fields.results.innerHTML = data.results.map((item, index) => {
-          const dates = item.date_verification?.dates?.length
-            ? `<div class="meta">Date evidence: ${escapeHTML(item.date_verification.dates.join(', '))}</div>`
-            : '<div class="warning">Event dates could not be verified.</div>';
-          const link = /^https:\/\//i.test(item.link || '')
-            ? `<a href="${escapeHTML(item.link)}" target="_blank" rel="noopener noreferrer">Open source and verify ↗</a>` : '';
-          return `<article class="result"><h2>${index + 1}. ${escapeHTML(item.title || 'Untitled result')}</h2>${dates}<p>${escapeHTML(item.snippet || '')}</p>${link}</article>`;
-        }).join('');
-      } catch (error) {
-        fields.message.innerHTML = `<span class="warning">${escapeHTML(error.message)}</span>`;
-      } finally {
-        fields.submit.disabled = false;
-      }
+        const response=await fetch('/api/search',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+        const data=await response.json(); if(!response.ok) throw new Error(data.error||'Search failed');
+        fields.message.textContent=`Provider: ${data.provider}. Showing ${data.results.length} result(s).`;
+        if(!data.results.length){fields.results.innerHTML='<p>No event results remained after filtering.</p>';return;}
+        fields.results.innerHTML=data.results.map((item,index)=>{const dates=item.date_verification?.dates?.length?`<div class="meta">Date evidence: ${escapeHTML(item.date_verification.dates.join(', '))}</div>`:'<div class="warning">Event dates could not be verified.</div>';const link=/^https:\/\//i.test(item.link||'')?`<a href="${escapeHTML(item.link)}" target="_blank" rel="noopener noreferrer">Open source and verify ↗</a>`:'';return `<article class="result"><h2>${index+1}. ${escapeHTML(item.title||'Untitled result')}</h2>${dates}<p>${escapeHTML(item.snippet||'')}</p>${link}</article>`;}).join('');
+      } catch(error){fields.message.innerHTML=`<span class="warning">${escapeHTML(error.message)}</span>`;} finally{fields.submit.disabled=false;}
     });
   </script>
 </body>
